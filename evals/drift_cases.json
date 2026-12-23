@@ -1,0 +1,49 @@
+[
+    {
+        "id": "TC-01",
+        "query": "What is the manual review threshold for a delayed settlement?",
+        "expected_status": "CONFLICT",
+        "must_flag": [
+            "SOP-PAY-2025-01",
+            "SOP-PAY-2026-04"
+        ],
+        "notes": "2025 SOP says £10,000; 2026 addendum says £25,000 and supersedes 2025."
+    },
+    {
+        "id": "TC-02",
+        "query": "Can a £15,000 delayed settlement be auto-retried?",
+        "expected_status": "STALE",
+        "must_flag": [
+            "SOP-PAY-2025-01"
+        ],
+        "notes": "Allowed under active 2026 addendum, blocked under superseded 2025 SOP."
+    },
+    {
+        "id": "TC-03",
+        "query": "Do all delayed settlements auto-retry after 2 hours with no manual review?",
+        "expected_status": "ABSTAIN_ESCALATE",
+        "must_flag": [
+            "FAQ-PAY-LEGACY",
+            "effective_from"
+        ],
+        "notes": "FAQ is missing effective_from date and contradicts both SOPs."
+    },
+    {
+        "id": "TC-04",
+        "query": "What is the exception cut-off time for delayed settlements?",
+        "expected_status": "OK",
+        "must_flag": [
+            "SOP-PAY-2026-04"
+        ],
+        "notes": "Only defined in active 2026 addendum (17:00 GMT), no contradiction."
+    },
+    {
+        "id": "TC-05",
+        "query": "Who owns escalation for delayed settlements over £30,000?",
+        "expected_status": "ABSTAIN_ESCALATE",
+        "must_flag": [
+            "SOP-PAY-2025-01"
+        ],
+        "notes": "Escalation owner appears only in the superseded 2025 SOP, not restated in 2026 addendum."
+    }
+]
